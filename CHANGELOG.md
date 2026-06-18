@@ -20,9 +20,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
  - Add `vcompress_sweep` app: self-checking regression test for the vcompress completion hang (#450)
  - Add `vzext_vf8` app: Spike-vs-Ara differential probe for the vzext/vsext.vf8 source-width bug (#452)
  - Add `vslideup_mask` app: Spike-vs-Ara differential probe for the large-stride masked vslideup bug (#459)
+ - Add `vle_vstart_mask`/`vse_vstart_mask2`/`vlseg_mask` apps: differential probes for the masked memory op `vstart >= NrLanes` bug (#462)
 
 ### Fixed
 
+ - Use the bit-packed mask-row index for the masked load/store mask operand, fixing masked memory ops with `vstart >= NrLanes` (notably segment-load micro-ops) that dropped active elements (#462)
  - Skip the correct number of whole mask rows for `vslideup` with a large stride, fixing the MASKU reading mask bits `0..stride-1` instead of the active window above the stride (#459)
  - Force the `vsext.vf8`/`vzext.vf8` source element width to EW8 instead of the tracked eew, fixing a wrong result when the source register's last-written eew was not the 1/8-width view (#452)
  - Tag the last selected vcompress element as the terminator (last_idx/is_last_req), fixing a hang when trailing elements are unselected (#450)
