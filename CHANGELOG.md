@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
  - Add `vcpop_vl` app: Spike-vs-Ara differential probe for the vcpop VL-trim bug (#446)
  - Add `vlxe_sew_eew` app: Spike-vs-Ara differential probe for the indexed SEW!=EEW hang (#455)
  - Add `vlseg_eew` app: Spike-vs-Ara differential probe for the segment-load EEW tracker bug (#453)
+ - Add `vid_m4_hang` app: regression reproducer for the vid.v LMUL=4 hang (#437, closed by the #448 fix)
 
 ### Fixed
 
@@ -25,7 +26,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
  - Clear `use_vs1` for VWXUNARY0 (`vmv.x.s`, `vcpop.m`, `vfirst.m`) to avoid a spurious vs1 hazard (#436)
  - Use non-computational FPU latency for floating-point comparisons, fixing a mask-routing desync (#447)
  - Start integer reductions only when the VALU result queue is empty, fixing a `vredsum` deadlock (#451)
- - Drain ALU operands in the mask unit during `vid.v` to avoid a lane deadlock (#448)
+ - Drain ALU operands in the mask unit during `vid.v` to avoid a lane deadlock (#448, also closes #437)
  - Fix dump vtrace script for vsetvli instructions without x0 (ideal dispatcher)
  - Fix Pathfinder and FFT performance
  - Stall Ara and wait for ara_idle upon CSR write/read
