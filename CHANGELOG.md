@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 
  - Add `vmv_x_s_hazard` app: regression reproducer for the VWXUNARY0 vs1 hazard (#436)
+ - Add `vredsum_deadlock` app: differential reproducer for the reduction deadlock (#451)
+ - Add `vid_drain_deadlock` app: differential reproducer for the mask-unit VID drain bug (#448)
 
 ### Fixed
 
